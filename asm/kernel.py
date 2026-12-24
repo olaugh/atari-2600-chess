@@ -23,7 +23,7 @@ def gap(v):
  cpx #64 / bcs gx{t} / lda #0 / cpx crb / bne gc{t} / lda #2
 gc{t}: sta eb / sta WSYNC
  lda pf / sta ENABL / eor #$FE / sta PF2 / sta pf / lda eb / sta ENAM0
- {pc(5)} / {pc(6)} / lda #$32 / sta NUSIZ0 / lda #0 / sta ENAM0 / sta WSYNC
+ {pc(5)} / {pc(6)} / ldy #$32 / lda #0 / sta ENAM0 / sty NUSIZ0 / sta WSYNC
  {pc(7)}
  cpx crb / bne gd{t} / ldy cc / lda pt,y / adc #55 / sta pt,y
 gd{t}: cpx hrb / bne ge{t} / ldy hc / lda hcol / sta dco,y

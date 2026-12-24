@@ -19,6 +19,7 @@
     say.textContent = "The game did not load (" + (e.message || e) + "). Try reloading the page.";
     return;
   }
+  for (const el of document.querySelectorAll(".switches button")) el.disabled = false;
   const ram = a => core.HEAPU8[core._web_ram() + a];
 
   // Each input (a key, a finger, a gamepad) holds buttons down by itself; a button is up when none holds it.
