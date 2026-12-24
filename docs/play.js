@@ -10,7 +10,7 @@
   let core, rom;
   try {
     const [m, data] = await Promise.all([createStella({ print() {}, printErr() {} }),
-      fetch("atari-2600-chess.df").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })]);
+      fetch("atari-2600-chess.df?v=2").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })]);
     core = m; rom = new Uint8Array(data);
     const p = core._malloc(rom.length);
     core.HEAPU8.set(rom, p);
